@@ -53,5 +53,3 @@ Loan period 14 days. Borrowing limit 3 books (student), 5 (faculty), 2 (public).
 
 ## Reporting a bug
 Open an issue in this repository with the steps to reproduce it.
-
-# first_project
