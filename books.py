@@ -46,9 +46,11 @@ def update_book(book_id, **fields):
 
 def add_copies(book_id, count):
     """Increase both total and available copies after new stock arrives."""
+    if count <= 0:
+        raise ValueError("Number of additional copies must be positive.")
+
     db.execute("UPDATE book SET total_copies = total_copies + %s, available_copies = available_copies + %s "
                "WHERE book_id = %s", (count, count, book_id))
-
 
 def delete_book(book_id):
     """Delete a book only if it has never been issued."""
